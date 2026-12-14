@@ -130,7 +130,7 @@ void dae::Minigin::Run(const std::function<void()>& load)
 {
 	load();
 
-	m_LastTime = std::chrono::high_resolution_clock::now();
+	m_LastTime = std::chrono::steady_clock::now();
 
 #ifndef __EMSCRIPTEN__
 	while (!m_quit)
@@ -148,7 +148,7 @@ void dae::Minigin::RunOneFrame()
 	const std::chrono::duration<float> desiredFrameTime{ 1.f / m_desiredFPS };
 	
 	//Calculate delta time
-	const auto currentTime{ std::chrono::high_resolution_clock::now() };
+	const auto currentTime{ std::chrono::steady_clock::now() };
 	float deltaTime = std::chrono::duration<float>(currentTime - m_LastTime).count();
 	m_LastTime = currentTime;
 	
@@ -177,7 +177,7 @@ void dae::Minigin::RunOneFrame()
 	GameStateManager::GetInstance().Update();
 	Renderer::GetInstance().Render();
 	
-	const auto frameEnd = std::chrono::high_resolution_clock::now();
+	const auto frameEnd = std::chrono::steady_clock::now();
 	const auto frameDuration = frameEnd - currentTime;
 	const auto SleepTime = desiredFrameTime - frameDuration;
 
