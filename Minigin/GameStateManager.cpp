@@ -2,18 +2,28 @@
 
 void dae::GameStateManager::Update()
 {
+    if (m_pPendingState)
+    {
+        SwitchTo(std::move(m_pPendingState));
+    }
+
     if (m_pCurrentState)
     {
         auto nextState = m_pCurrentState->Update();
 
         if (nextState != nullptr)
         {
-            ChangeState(std::move(nextState));
+            SwitchTo(std::move(nextState));
         }
     }
 }
 
 void dae::GameStateManager::ChangeState(std::unique_ptr<GameState> newState)
+{
+    m_pPendingState = std::move(newState);
+}
+
+void dae::GameStateManager::SwitchTo(std::unique_ptr<GameState> newState)
 {
     if (m_pCurrentState)
     {
