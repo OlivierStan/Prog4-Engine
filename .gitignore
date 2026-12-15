@@ -408,3 +408,6 @@ imgui.ini
 steamworks_sdk_*/
 
 .DS_Store
+
+# Grad Work benchmark build folders (build-A, build-A2, build-B, build-C, build-D, build-check)
+/build-*/
