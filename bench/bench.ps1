@@ -43,7 +43,9 @@ $vs = & "$vswhereDir\vswhere.exe" -version '[18.0,19.0)' -products * -property i
 if (-not $vs) { throw 'Visual Studio 2026 (version 18) not found.' }
 $env:PATH = "$vswhereDir;$env:PATH"
 Import-Module "$vs\Common7\Tools\Microsoft.VisualStudio.DevShell.dll"
-Enter-VsDevShell -VsInstallPath $vs -SkipAutomaticLocation -DevCmdArguments '-arch=x64 -host_arch=x64' | Out-Null
+# -vcvars_ver pins the MSVC toolset: without it VS picks the newest one installed,
+# so a PC with a newer toolset (e.g. 14.52) would not use the same compiler as the others.
+Enter-VsDevShell -VsInstallPath $vs -SkipAutomaticLocation -DevCmdArguments '-arch=x64 -host_arch=x64 -vcvars_ver=14.50' | Out-Null
 Set-Location $Src
 
 # --- 1. Prepare: configure and build everything once (not timed) ----------------------
